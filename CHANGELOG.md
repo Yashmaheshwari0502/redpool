@@ -29,7 +29,7 @@ All notable changes to Redpool are recorded here. The format follows [Keep a Cha
 - `redpool_normalization_errors_total` now labels a failure with the resource path pattern, such as
   `/redfish/v1/Systems/{id}/Processors/{id}`, instead of the raw request path. The label is named
   `path_pattern`, but it carried every instance ID and query string, so each drive, DIMM and processor
-  a client read became its own time series, and a Prometheus series never expires.
+  a client read became its own time series, each one staying in `/metrics` until the proxy restarted.
 
 ## [1.0.0] - 2026-11-25
 

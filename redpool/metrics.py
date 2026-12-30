@@ -175,8 +175,9 @@ def path_pattern(path: str) -> str:
 
     A raw path cannot be a Prometheus label. Every resource instance (each drive,
     DIMM and processor), and every query string a client sends, would become its own
-    time series, and a series never expires once it exists. A fleet of servers would
-    leave thousands of them behind from a handful of failed normalizations.
+    time series, and each one stayed in the proxy's ``/metrics`` until it restarted.
+    A fleet of servers would leave thousands of them behind from a handful of failed
+    normalizations.
 
     Segments the normalizer registry knows are kept, so the label still says which
     resource failed; every other segment is an instance ID and becomes ``{id}``.

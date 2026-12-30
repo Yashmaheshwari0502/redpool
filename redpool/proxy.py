@@ -1613,7 +1613,9 @@ class RedfishProxy:
                                                 vendor=vendor_label,
                                                 model=model_label,
                                                 target=metrics_target,
-                                                path_pattern=metrics.path_pattern(rewrite_path),
+                                                path_pattern=metrics.path_pattern(
+                                                    rewrite_path
+                                                ),
                                             ).inc()
                                             norm_status = "passthrough"
                                 body = _apply_select(body, path)
